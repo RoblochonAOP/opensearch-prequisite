@@ -14,5 +14,7 @@ WORKDIR /usr/src/app
 # Catching app
 COPY backend.py .
 
+EXPOSE 5000
+
 # Default command
 CMD ["python3", "backend.py"]

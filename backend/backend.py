@@ -1,16 +1,15 @@
-from flask import Flask, request, jsonify, send_from_directory
+from flask import Flask, request, jsonify
 from flask_cors import CORS
 
 app = Flask(__name__)
-CORS(app)  # Enable CORS for all routes
+CORS(app)  # Allow requests from React frontend
 
-@app.route('/api/hello', methods=['GET'])
-def hello():
-    return jsonify({'message': 'Hello from Python backend!'})
-
-@app.route('/api/hi', methods=['POST'])
+@app.route("/hi", methods=["POST"])
 def hi():
-    return print("Hello from React frontend")
+    data = request.get_json()
+    print("Received:", data)
+    return jsonify({"reply": f"Hello! You said: {data.get('message', '')}"})
 
-if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+# app.py
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)

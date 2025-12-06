@@ -4,15 +4,24 @@ FROM alpine:latest
 RUN apk update && apk add \
     bash \
     npm \
-    nodejs
+    nodejs \
+    curl \
+    python3 \
+    make \
+    g++
 
 # Creating workdir
 WORKDIR /usr/src/app
 
-RUN nmp install
-RUN npm install -g vite
-# Catching app
-#COPY backend.py .
+# Installing app software and dependencies
+RUN npm create vite@latest frontend -- --template react && npm install -g vite && cd frontend && npm install
+WORKDIR frontend
+COPY vite.config.js .
+
+#Catching app
+COPY App.jsx src
+
+EXPOSE 5173
 
 # Default command
-CMD ["python3", "backend.py"]
+CMD ["npm", "run", "dev"]
