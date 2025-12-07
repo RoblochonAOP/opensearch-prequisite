@@ -1,20 +1,16 @@
-version: "3.8"
-
+version: '3.9'
 services:
   opensearch:
-    image: alpine-opensearch        # your custom-built image
+    build: .
     container_name: opensearch
     ports:
-      - "9200:9200"
-      - "9600:9600"
-      - "9300:9300"
+      - "9200:9200"   # HTTP API
+      - "9600:9600"   # Performance analyzer (optional)
     environment:
-      discovery.type: single-node
-      plugins.security.disabled: "true"
-      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
-    volumes:
-      - opensearch-data:/usr/share/opensearch/data
-    restart: unless-stopped
-
-volumes:
-  opensearch-data:
+      - discovery.type=single-node
+      - plugins.security.disabled=true
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
