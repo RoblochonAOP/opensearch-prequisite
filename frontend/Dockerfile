@@ -21,6 +21,7 @@ COPY vite.config.js .
 #Catching app
 COPY App.jsx src
 
+#Expose port
 EXPOSE 5173
 
 # Default command
